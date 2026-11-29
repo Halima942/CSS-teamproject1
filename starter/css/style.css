@@ -1,0 +1,337 @@
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members (Driver / Navigator):
+     1. Saimon Otieno   2. Halima Abdullahi
+   Write your CSS in the sections below. Keep the comments!
+   Add a short comment above every rule explaining WHY you wrote it.
+   ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+:root {
+  /* Stores the café colours and border radius for reuse */
+  --brown: #6b3e26;
+  --brown-dark: #3e2417;
+  --cream: rgb(253 246 236);
+  --gold: hsl(42 86% 63%);
+  --text: #333333;
+  --radius: 10px;
+}
+
+/* ---------- PART 5: Box model reset ---------- */
+/* Makes width calculations predictable for all elements */
+* {
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+/* Sets the general appearance of the café page */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* Gives all headings a serif font and brown colour */
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--brown);
+}
+
+/* Makes section headings larger and centred */
+h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Creates a decorative gold line below every h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: var(--gold);
+  margin: 10px auto;
+}
+/* Styles links that have not been visited */
+a:link {
+  color: var(--brown);
+}
+
+/* Styles previously visited links */
+a:visited {
+  color: var(--brown-dark);
+}
+
+/* Changes link colour when the mouse hovers over it */
+a:hover {
+  color: var(--gold);
+}
+
+/* Makes keyboard navigation clearly visible */
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Changes link colour while being clicked */
+a:active {
+  color: red;
+}
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--brown);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header a {
+  color: white;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+/* ---------- PART 6 & 7: Navigation list ---------- */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+
+.nav-list a:hover {
+  background-color: var(--gold);
+}
+/* ---------- Hero & buttons ---------- */
+.hero {
+  text-align: center;
+  padding: 6rem 1.5rem;
+  background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+  color: white;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* ---------- Main sections ---------- */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+/* ---------- PART 8: Cards (grid) ---------- */
+/* Gives food pictures a consistent size inside the cards */
+.card {
+  background: white;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .price {
+  margin-top: auto;
+}
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+/* Prevents images from overflowing their containers */
+img {
+  max-width: 100%;
+  display: block;
+}
+/* ---------- PART 5 & 9: Card box model + badge ---------- */
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: red;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 5px;
+  transform: rotate(8deg);
+  padding: 0.4rem 0.7rem;
+}
+.card {
+  position: relative;
+}
+/* ---------- PART 6: Menu table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  text-align: left;
+}
+
+thead {
+  background-color: var(--brown-dark);
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f2e5d8;
+}
+
+tbody tr:hover {
+  background-color: #f5dfb5;
+}
+
+tbody td:first-child {
+  font-weight: bold;
+}
+
+tbody td:last-child {
+  text-align: right;
+}
+
+caption {
+  caption-side: bottom;
+  font-style: italic;
+}
+/* ---------- PART 6: Lists ---------- */
+.event-list {
+  list-style-type: upper-roman;
+}
+
+.event-list li::marker {
+  color: var(--brown);
+  font-weight: bold;
+}
+.feature-list {
+  list-style-type: square;
+  list-style-position: inside;
+}
+
+.feature-list li + li {
+  border-top: 1px dashed #ccc;
+  padding-top: 0.5rem;
+}
+/* ---------- PART 8: Booking form (grid) ---------- */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.booking-form label {
+  grid-column: 1 / 2;
+  text-align: right;
+}
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+}
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  font: inherit;
+}
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 2px solid var(--gold);
+}
+.booking-form input[type="email"] {
+  background-color: #fff8e7;
+}
+/* ---------- Footer ---------- */
+
+/* ---------- PART 10: Responsive design ---------- */
+/* @media (max-width: 640px) { ... } */
+
+@media (max-width: 640px) {
+  .site-header {
+    position: static;
+    flex-direction: column;
+  }
+
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 3rem 1rem;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form label {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1 / -1;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    display: none;
+  }
+}
+
+nav a,
+button,
+.btn {
+  transition: background-color 0.5s;
+}
